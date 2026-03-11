@@ -1,0 +1,13 @@
+
+Find Second Highest Salary
+
+🔥 3 SQL Approaches || 🚀 OFFSET vs MAX() vs DENSE_RANK() || Handling NULLs
+================================================================================
+select max(Salary) from employees where salary<(select max(salary) from employees);
+
+#149908
+
+select(select distinct salary from(
+select salary as salary, dense_rank() over(order by salary desc) as rn from employees) as a where rn=2) as SecondHighest;
+
+select distinct salary from employees order by salary desc limit 1 offset 1
