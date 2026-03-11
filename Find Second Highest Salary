@@ -3,7 +3,7 @@ Find Second Highest Salary
 
 🔥 3 SQL Approaches || 🚀 OFFSET vs MAX() vs DENSE_RANK() || Handling NULLs
 ================================================================================
-select max(Salary) from employees where salary<(select max(salary) from employees);
+select max(salary) as SecondHighestSalary  from Employee where salary< (select max(salary) from Employee)
 
 #149908
 
